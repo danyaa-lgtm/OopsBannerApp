@@ -1,94 +1,44 @@
-class CharacterPatternMap {
-    private char character;
-    private String[] pattern;
-
-    public CharacterPatternMap(char character, String[] pattern) {
-        this.character = character;
-        this.pattern = pattern;
+import java.util.HashMap;
+public class OOPSBannerApp {
+    public static HashMap<Character, String[]> createCharacterMap() {
+        HashMap<Character, String[]> charMap = new HashMap<>();
+        charMap.put('O', new String[]{
+                " *** ",
+                "*   *",
+                "*   *",
+                "*   *",
+                " *** "
+        });
+        charMap.put('P', new String[]{
+                "**** ",
+                "*   *",
+                "**** ",
+                "*    ",
+                "*    "
+        });
+        charMap.put('S', new String[]{
+                " ****",
+                "*    ",
+                " *** ",
+                "    *",
+                "**** "
+        });
+        return charMap;
     }
-
-    public char getCharacter() {
-        return character;
-    }
-
-    public String[] getPattern() {
-        return pattern;
-    }
-}
-
-public class OopsBannerApp {
-    public static CharacterPatternMap[] createCharacterPatternMaps() {
-        CharacterPatternMap[] charMaps = new CharacterPatternMap[4];
-        charMaps[0] = new CharacterPatternMap('O', getOPattern());
-        charMaps[1] = new CharacterPatternMap('P', getPPattern());
-        charMaps[2] = new CharacterPatternMap('S', getSPattern());
-        charMaps[3] = new CharacterPatternMap('O', getOPattern());
-        return charMaps;
-    }
-
-    public static String[] getOPattern(){
-        return new String[] {
-            "   ***   ",
-            "  ** **  ",
-            "**     **",
-            "**     **",
-            "**     **",
-            "  ** **  ",
-            "   ***   "
-        };
-    }
-
-    public static String[] getPPattern(){
-        return new String[] {
-            "*****    ",
-            "*     *  ",
-            "*     *  ",
-            "*****    ",
-            "*        ",
-            "*        ",
-            "*        "
-        };
-    }
-
-    public static String[] getSPattern(){
-        return new String[] {
-            " *****   ",
-            "**       ",
-            "**       ",
-            " *****   ",
-            "     **  ",
-            "**   **  ",
-            "  ***    "
-        };
-    }
-
-    public static CharacterPatternMap getCharacterPattern(char ch, CharacterPatternMap[] charMaps) {
-        for (CharacterPatternMap map : charMaps) {
-            if (map.getCharacter() == ch) {
-                return map;
-            }
-        }
-        return null;
-    }
-
-    public static void printMessage(String message, CharacterPatternMap[] charMaps) {
-        for (int line = 0; line < 7; line++) {
-            StringBuilder bannerLine = new StringBuilder();
+    public static void displayBanner(String message, HashMap<Character, String[]> charMap) {
+        int patternHeight = charMap.get('O').length;
+        for (int line = 0; line < patternHeight; line++) {
+            StringBuilder sb = new StringBuilder();
             for (char ch : message.toCharArray()) {
-                CharacterPatternMap charMap = getCharacterPattern(ch, charMaps);
-                if (charMap != null) {
-                    bannerLine.append(charMap.getPattern()[line]).append("  ");
-                } else {
-                    bannerLine.append("         ");
-                }
+                String[] pattern = charMap.get(ch);
+                sb.append(pattern[line]).append("  ");
             }
-            System.out.println(bannerLine.toString());
+            System.out.println(sb.toString());
         }
-        System.out.println();
     }
-
     public static void main(String[] args) {
-        CharacterPatternMap[] charMaps = createCharacterPatternMaps();
-        printMessage("OOPS", charMaps);
+        HashMap<Character, String[]> charMap = createCharacterMap();
+        String message = "OOPS";
+        displayBanner(message, charMap);
     }
 }
